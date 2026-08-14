@@ -10,15 +10,12 @@ import {
   CheckCircle2, 
   ShieldCheck,
   Table as TableIcon,
-  LayoutList,
-  Sparkles,
-  Zap
+  LayoutList
 } from 'lucide-react';
 
 export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   if (!item) return null;
 
-  // View mode state: 'table' or 'cards'
   const [viewMode, setViewMode] = useState('table');
   const [selectedVehicleType, setSelectedVehicleType] = useState('all');
   const [sortBy, setSortBy] = useState('price_asc');
@@ -29,7 +26,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   const distanceKm = 38;
   const totalWeightKg = 280;
 
-  // Comprehensive vendors data
+  // Vendors data
   const vendors = [
     {
       id: 'porter-ace',
@@ -45,7 +42,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
       basePrice: 1250,
       perKm: 18,
       gst: 18,
-      features: ['Live GPS', 'Direct Driver Contact', 'Instant Digital POD']
+      features: ['Live GPS', 'Driver Contact', 'Instant Digital POD']
     },
     {
       id: 'blowhorn-express',
@@ -182,7 +179,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
         style={{ maxWidth: viewMode === 'table' ? '920px' : '820px' }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Modal Header with View Toggle in Upper Right */}
+        {/* Header */}
         <div className="tp-clean-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div className="tp-clean-icon-badge">
@@ -193,19 +190,18 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                 Transporter Price & Vehicle Comparison
               </h2>
               <div className="tp-clean-modal-subtitle">
-                Ref #{item.refNo} • <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong> • Route: <strong>{distanceKm} km</strong>
+                Ref #{item.refNo} • Logistic ID: {item.logisticId} • Cargo: <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong>
               </div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {/* View Mode Toggle Switcher */}
-            <div className="tp-view-toggle-group" title="Switch between Table and Card views">
+            {/* View Mode Switcher */}
+            <div className="tp-view-toggle-group" title="Switch between Table and Cards view">
               <button
                 className={`tp-view-toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
                 onClick={() => setViewMode('table')}
                 aria-label="Table View"
-                title="Table View (Grid Lines)"
               >
                 <TableIcon size={14} />
                 <span>Table</span>
@@ -214,7 +210,6 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                 className={`tp-view-toggle-btn ${viewMode === 'cards' ? 'active' : ''}`}
                 onClick={() => setViewMode('cards')}
                 aria-label="Cards View"
-                title="Cards View"
               >
                 <LayoutList size={14} />
                 <span>Cards</span>
@@ -228,7 +223,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
         </div>
 
         {bookingConfirmed ? (
-          /* Confirmation Success Screen */
+          /* Confirmation Screen */
           <div className="tp-clean-modal-body" style={{ textAlign: 'center', padding: '32px 20px' }}>
             <div className="tp-success-circle">
               <CheckCircle2 size={32} color="#16a34a" />
@@ -290,8 +285,30 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
           </div>
         ) : (
           <>
-            {/* Filter & Sort Controls Strip */}
+            {/* Origin to Destination Route Banner + Filter/Sort Controls */}
             <div className="tp-clean-controls-strip">
+              {/* Origin -> Destination Route Line */}
+              <div className="tp-clean-route-line">
+                <div className="tp-route-point">
+                  <MapPin size={14} color="#dc2626" />
+                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{item.supplier.name}</span>
+                  <span style={{ color: '#64748b', fontSize: '11px' }}>(Bannerghatta)</span>
+                </div>
+
+                <ArrowRight size={14} color="#94a3b8" />
+
+                <div className="tp-route-point">
+                  <MapPin size={14} color="#16a34a" />
+                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{item.buyer.name}</span>
+                  <span style={{ color: '#64748b', fontSize: '11px' }}>(Hosakote)</span>
+                </div>
+
+                <span className="tp-route-badge">
+                  📍 <strong>{distanceKm} km</strong> Route Distance
+                </span>
+              </div>
+
+              {/* Vehicle Pills & Sort Dropdown */}
               <div className="tp-filter-sort-row">
                 <div className="tp-pill-group">
                   {[
@@ -325,7 +342,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               </div>
             </div>
 
-            {/* Modal Body: Switch between Table View and Card View */}
+            {/* Modal Body */}
             <div className="tp-clean-modal-body" style={{ padding: viewMode === 'table' ? '14px 16px' : '14px 20px' }}>
               {viewMode === 'table' ? (
                 /* ================= OPTION 1: STRUCTURED TABLE VIEW WITH GRID LINES ================= */
@@ -501,7 +518,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               )}
             </div>
 
-            {/* Sticky Minimal Footer */}
+            {/* Sticky Footer */}
             <div className="tp-clean-modal-footer">
               <div className="tp-footer-summary">
                 {activeSelectedVendor && (
