@@ -9,7 +9,7 @@ import {
   ArrowRight, 
   CheckCircle2, 
   ShieldCheck,
-  ChevronRight
+  Sparkles
 } from 'lucide-react';
 
 export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
@@ -24,90 +24,98 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   const distanceKm = 38;
   const totalWeightKg = 280;
 
-  // Clean vendors dataset with unified minimalist theme
+  // Vendors dataset
   const vendors = [
     {
       id: 'porter-ace',
       name: 'Porter On-Demand',
-      vehicleType: 'Tata Ace (850 kg)',
+      vehicleType: 'Tata Ace',
+      payload: '850 kg',
       vehicleCategory: 'ace',
       basePrice: 1250,
       perKm: 18,
       gst: 18,
       rating: 4.8,
-      tripsCount: '45k+ trips',
+      tripsCount: '45k+',
       etaPickup: '20 mins',
-      etaDelivery: '1 hr 45 mins',
+      etaDelivery: '1 hr 45 m',
       capacityInfo: 'Fits 36 Tyres (Max 45)',
-      features: ['Live GPS', 'Direct Driver Contact', 'Instant Digital POD']
-    },
-    {
-      id: 'delhivery-direct',
-      name: 'Delhivery B2B Fleet',
-      vehicleType: 'Bolero Maxi Truck (1.2 Ton)',
-      vehicleCategory: 'bolero',
-      basePrice: 1420,
-      perKm: 20,
-      gst: 18,
-      rating: 4.9,
-      tripsCount: '120k+ trips',
-      etaPickup: '35 mins',
-      etaDelivery: '1 hr 30 mins',
-      capacityInfo: 'High Capacity (Up to 70 Tyres)',
-      features: ['Auto E-Way Bill', 'TyrePlex SLA', 'Loading Support']
+      features: 'Live GPS • Instant POD'
     },
     {
       id: 'blowhorn-express',
       name: 'Blowhorn Logistics',
-      vehicleType: 'Tata Ace / Dost (1 Ton)',
+      vehicleType: 'Tata Ace / Dost',
+      payload: '1.0 Ton',
       vehicleCategory: 'ace',
       basePrice: 1380,
       perKm: 19,
       gst: 18,
       rating: 4.6,
-      tripsCount: '30k+ trips',
+      tripsCount: '30k+',
       etaPickup: '40 mins',
       etaDelivery: '2 hrs',
       capacityInfo: 'Fits 36 Tyres',
-      features: ['Digital Invoicing', 'Goods In-Transit Insurance']
+      features: 'Digital Invoicing • In-Transit Insurance'
+    },
+    {
+      id: 'delhivery-direct',
+      name: 'Delhivery B2B Fleet',
+      vehicleType: 'Bolero Maxi Truck',
+      payload: '1.2 Ton',
+      vehicleCategory: 'bolero',
+      basePrice: 1420,
+      perKm: 20,
+      gst: 18,
+      rating: 4.9,
+      tripsCount: '120k+',
+      etaPickup: '35 mins',
+      etaDelivery: '1 hr 30 m',
+      capacityInfo: 'Up to 70 Tyres',
+      features: 'Auto EWB Sync • Priority SLA'
     },
     {
       id: 'shadowfax-enterprise',
       name: 'Shadowfax Flash Fleet',
-      vehicleType: 'Mahindra Bolero (1.2 Ton)',
+      vehicleType: 'Mahindra Bolero',
+      payload: '1.2 Ton',
       vehicleCategory: 'bolero',
       basePrice: 1550,
       perKm: 22,
       gst: 18,
       rating: 4.7,
-      tripsCount: '60k+ trips',
+      tripsCount: '60k+',
       etaPickup: '15 mins',
-      etaDelivery: '1 hr 20 mins',
+      etaDelivery: '1 hr 20 m',
       capacityInfo: 'Full Space Available',
-      features: ['Fastest Dispatch', '24x7 Control Room']
+      features: 'Fastest Dispatch • 24x7 Control'
     },
     {
       id: 'rivigo-express',
       name: 'Rivigo Relay Prime',
-      vehicleType: 'Eicher 14ft (3.5 Ton)',
+      vehicleType: 'Eicher 14ft Truck',
+      payload: '3.5 Ton',
       vehicleCategory: 'truck',
       basePrice: 2200,
       perKm: 28,
       gst: 18,
       rating: 4.9,
-      tripsCount: '85k+ trips',
+      tripsCount: '85k+',
       etaPickup: '55 mins',
-      etaDelivery: '1 hr 50 mins',
-      capacityInfo: 'Heavy Load (Up to 250 Tyres)',
-      features: ['Relay Drivers', 'Bulk Safe', 'Zero Breakdowns']
+      etaDelivery: '1 hr 50 m',
+      capacityInfo: 'Heavy (Up to 250 Tyres)',
+      features: 'Relay Drivers • Heavy Bulk Safe'
     }
   ];
 
   // Calculate pricing
   const calculateTotal = (vendor) => {
-    const subtotal = vendor.basePrice + Math.max(0, (distanceKm - 10) * vendor.perKm);
+    const kmCharges = Math.max(0, (distanceKm - 10) * vendor.perKm);
+    const subtotal = vendor.basePrice + kmCharges;
     const gstAmt = Math.round(subtotal * (vendor.gst / 100));
     return {
+      basePrice: vendor.basePrice,
+      kmCharges,
       subtotal,
       gstAmt,
       total: subtotal + gstAmt
@@ -143,7 +151,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
     const bookingData = {
       bookingId: `BK-${Math.floor(100000 + Math.random() * 900000)}`,
       vendorName: vendor.name,
-      vehicleType: vendor.vehicleType,
+      vehicleType: `${vendor.vehicleType} (${vendor.payload})`,
       driverName: 'Ramesh Kumar',
       driverPhone: '98450-88123',
       vehicleNumber: 'KA-05-MQ-4821',
@@ -166,6 +174,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
     <div className="tp-modal-overlay" onClick={onClose}>
       <div 
         className="tp-clean-modal-container"
+        style={{ maxWidth: '920px' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Fixed Header */}
@@ -176,7 +185,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             </div>
             <div>
               <h2 className="tp-clean-modal-title">
-                Book Vehicle & Compare Rates
+                Vehicle & Rate Comparison Table
               </h2>
               <div className="tp-clean-modal-subtitle">
                 Ref #{item.refNo} • Logistic ID: {item.logisticId} • Cargo: <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong>
@@ -250,7 +259,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             </div>
           </div>
         ) : (
-          /* Main Comparison List */
+          /* Main Tabular Comparison View */
           <>
             {/* Fixed Sub-Header / Filters Strip */}
             <div className="tp-clean-controls-strip">
@@ -265,15 +274,15 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                   <MapPin size={13} color="#6b7280" />
                   <span className="tp-point-name">{item.buyer.name}</span>
                 </div>
-                <span className="tp-route-badge">{distanceKm} km route</span>
+                <span className="tp-route-badge">{distanceKm} km route • {item.totalQty} Tyres (~{totalWeightKg} kg)</span>
               </div>
 
               {/* Filter pills & sort */}
               <div className="tp-filter-sort-row">
                 <div className="tp-pill-group">
                   {[
-                    { id: 'all', label: 'All' },
-                    { id: 'ace', label: 'Tata Ace' },
+                    { id: 'all', label: 'All Vehicles' },
+                    { id: 'ace', label: 'Tata Ace (850kg)' },
                     { id: 'bolero', label: 'Bolero / 8ft' },
                     { id: 'truck', label: '14ft Truck' }
                   ].map(tab => (
@@ -302,92 +311,148 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               </div>
             </div>
 
-            {/* Scrollable Vendor List */}
-            <div className="tp-clean-modal-body">
-              <div className="tp-vendor-list">
-                {filteredVendors.map(vendor => {
-                  const pricing = calculateTotal(vendor);
-                  const isSelected = selectedVendorId === vendor.id;
-                  const isCheapest = pricing.total === lowestPriceVal;
+            {/* Scrollable Modal Body containing the structured Comparison Table */}
+            <div className="tp-clean-modal-body" style={{ padding: '0' }}>
+              <div className="tp-comp-table-wrapper">
+                <table className="tp-comp-table">
+                  <thead>
+                    <tr>
+                      <th style={{ width: '45px', textAlign: 'center' }}>Select</th>
+                      <th style={{ width: '180px' }}>Transporter / Vendor</th>
+                      <th style={{ width: '160px' }}>Vehicle & Payload</th>
+                      <th style={{ width: '110px' }}>Pickup ETA</th>
+                      <th style={{ width: '90px' }}>Rating</th>
+                      <th style={{ width: '85px', textAlign: 'right' }}>Base Fare</th>
+                      <th style={{ width: '85px', textAlign: 'right' }}>Rate / Km</th>
+                      <th style={{ width: '130px', textAlign: 'right' }}>Total (incl. GST)</th>
+                      <th style={{ width: '100px', textAlign: 'center' }}>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredVendors.map(vendor => {
+                      const pricing = calculateTotal(vendor);
+                      const isSelected = selectedVendorId === vendor.id;
+                      const isCheapest = pricing.total === lowestPriceVal;
 
-                  return (
-                    <div
-                      key={vendor.id}
-                      className={`tp-vendor-row-card ${isSelected ? 'selected' : ''} ${isCheapest ? 'cheapest-border' : ''}`}
-                      onClick={() => setSelectedVendorId(vendor.id)}
-                    >
-                      {/* Left: Radio + Details */}
-                      <div className="tp-vendor-left">
-                        <div className={`tp-clean-radio ${isSelected ? 'checked' : ''}`}>
-                          {isSelected && <div className="tp-clean-radio-dot"></div>}
-                        </div>
+                      return (
+                        <tr
+                          key={vendor.id}
+                          className={`tp-comp-row ${isSelected ? 'row-selected' : ''} ${isCheapest ? 'row-cheapest' : ''}`}
+                          onClick={() => setSelectedVendorId(vendor.id)}
+                        >
+                          {/* Radio Selection */}
+                          <td style={{ textAlign: 'center' }}>
+                            <div className={`tp-clean-radio ${isSelected ? 'checked' : ''}`} style={{ margin: '0 auto' }}>
+                              {isSelected && <div className="tp-clean-radio-dot"></div>}
+                            </div>
+                          </td>
 
-                        <div className="tp-vendor-info">
-                          <div className="tp-vendor-title-row">
-                            <span className="tp-vendor-name">{vendor.name}</span>
-                            
-                            {/* ONLY clean green badge for lowest price */}
+                          {/* Vendor Name & Badges */}
+                          <td>
+                            <div className="tp-cell-vendor-name">
+                              {vendor.name}
+                            </div>
                             {isCheapest && (
-                              <span className="tp-clean-tag-recommended">
-                                RECOMMENDED (Cheapest)
+                              <span className="tp-clean-tag-recommended" style={{ marginTop: '2px', display: 'inline-block' }}>
+                                RECOMMENDED
                               </span>
                             )}
-                          </div>
+                            <div className="tp-cell-features">
+                              {vendor.features}
+                            </div>
+                          </td>
 
-                          <div className="tp-vendor-sub-row">
-                            <span className="tp-vehicle-type-label">{vendor.vehicleType}</span>
-                            <span className="tp-dot-sep">•</span>
-                            <span className="tp-vendor-rating">
+                          {/* Vehicle & Payload Capacity */}
+                          <td>
+                            <div className="tp-cell-vehicle">
+                              {vendor.vehicleType}
+                            </div>
+                            <div className="tp-cell-payload">
+                              Payload: <strong>{vendor.payload}</strong>
+                            </div>
+                            <div className="tp-cell-capacity-fit">
+                              ✓ {vendor.capacityInfo}
+                            </div>
+                          </td>
+
+                          {/* Pickup ETA */}
+                          <td>
+                            <div className="tp-cell-eta">
+                              <Clock size={12} color="#2563eb" />
+                              <span>{vendor.etaPickup}</span>
+                            </div>
+                            <div className="tp-cell-delivery-eta">
+                              Transit: ~{vendor.etaDelivery}
+                            </div>
+                          </td>
+
+                          {/* Rating & Trips */}
+                          <td>
+                            <div className="tp-cell-rating">
                               <Star size={11} fill="#eab308" color="#eab308" />
-                              {vendor.rating}
-                            </span>
-                            <span className="tp-dot-sep">•</span>
-                            <span className="tp-pickup-time">
-                              <Clock size={11} />
-                              Pickup in {vendor.etaPickup}
-                            </span>
-                          </div>
+                              <span>{vendor.rating}</span>
+                            </div>
+                            <div className="tp-cell-trips">
+                              {vendor.tripsCount}
+                            </div>
+                          </td>
 
-                          <div className="tp-vendor-specs">
-                            <span className="tp-spec-item">✓ {vendor.capacityInfo}</span>
-                            <span className="tp-spec-item">✓ {vendor.features.join(' • ')}</span>
-                          </div>
-                        </div>
-                      </div>
+                          {/* Base Fare */}
+                          <td style={{ textAlign: 'right' }}>
+                            <div className="tp-cell-base-price">
+                              ₹ {vendor.basePrice.toLocaleString('en-IN')}
+                            </div>
+                            <div className="tp-cell-note">First 10 km</div>
+                          </td>
 
-                      {/* Right: Price & Direct CTA */}
-                      <div className="tp-vendor-right">
-                        <div className="tp-price-display">
-                          <span className="tp-price-amount">₹ {pricing.total.toLocaleString('en-IN')}</span>
-                          <span className="tp-price-tax-note">incl. GST & Tolls</span>
-                        </div>
+                          {/* Rate / Km */}
+                          <td style={{ textAlign: 'right' }}>
+                            <div className="tp-cell-km-price">
+                              ₹ {vendor.perKm} / km
+                            </div>
+                            <div className="tp-cell-note">Addl. distance</div>
+                          </td>
 
-                        <button
-                          className={`tp-card-cta-btn ${isSelected ? 'selected' : ''}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleBooking(vendor);
-                          }}
-                        >
-                          Book Now
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                          {/* Total Price */}
+                          <td style={{ textAlign: 'right' }}>
+                            <div className={`tp-cell-total-price ${isCheapest ? 'highlight-cheapest' : ''}`}>
+                              ₹ {pricing.total.toLocaleString('en-IN')}
+                            </div>
+                            <div className="tp-cell-note">
+                              GST ₹{pricing.gstAmt} incl.
+                            </div>
+                          </td>
+
+                          {/* Action Button */}
+                          <td style={{ textAlign: 'center' }}>
+                            <button
+                              className={`tp-table-cta-btn ${isSelected ? 'selected' : ''}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleBooking(vendor);
+                              }}
+                            >
+                              Book Now
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            {/* Fixed Sticky Footer with Prominent CTA */}
+            {/* Fixed Sticky Footer with Prominent Summary & Action */}
             <div className="tp-clean-modal-footer">
               <div className="tp-footer-summary">
                 {activeSelectedVendor && (
                   <div>
                     <span className="tp-footer-selected-name">
-                      Selected: <strong>{activeSelectedVendor.name}</strong> ({activeSelectedVendor.vehicleType})
+                      Selected Transporter: <strong>{activeSelectedVendor.name}</strong> — {activeSelectedVendor.vehicleType} ({activeSelectedVendor.payload})
                     </span>
                     <span className="tp-footer-total">
-                      Total Fare: <strong>₹ {activeSelectedPricing.total.toLocaleString('en-IN')}</strong>
+                      Total Calculated Fare: <strong>₹ {activeSelectedPricing.total.toLocaleString('en-IN')}</strong> (incl. 18% GST & Tolls)
                     </span>
                   </div>
                 )}

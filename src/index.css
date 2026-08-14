@@ -642,7 +642,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   CLEAN, STREAMLINED MODAL DESIGN (Minimal Colors, High Contrast, Visible CTAs)
+   CLEAN MODAL & COMPARISON TABLE (Structured, Minimalist, Full Visibility)
    ========================================================================== */
 
 .tp-modal-overlay {
@@ -664,7 +664,7 @@ a:hover {
   background: #ffffff;
   border-radius: 8px;
   width: 100%;
-  max-width: 780px;
+  max-width: 920px;
   max-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
@@ -726,7 +726,7 @@ a:hover {
   color: #111827;
 }
 
-/* Modal Controls Strip (Route & Filter) */
+/* Modal Controls Strip */
 .tp-clean-controls-strip {
   padding: 10px 20px;
   background: #f8fafc;
@@ -751,7 +751,7 @@ a:hover {
 }
 
 .tp-point-name {
-  max-width: 220px;
+  max-width: 240px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -821,60 +821,76 @@ a:hover {
 
 /* Modal Scrollable Body */
 .tp-clean-modal-body {
-  padding: 14px 20px;
   overflow-y: auto;
   flex: 1 1 auto;
   background: #ffffff;
 }
 
-/* Vendor Row Cards */
-.tp-vendor-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* ==========================================================================
+   NEW COMPARISON TABLE FORMAT STYLING
+   ========================================================================== */
+
+.tp-comp-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
 }
 
-.tp-vendor-row-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.12s ease;
+.tp-comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
 }
 
-.tp-vendor-row-card:hover {
-  border-color: #cbd5e1;
-  background: #fafafa;
-}
-
-.tp-vendor-row-card.selected {
-  border-color: #1e293b;
+.tp-comp-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   background: #f8fafc;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.tp-vendor-row-card.cheapest-border {
+.tp-comp-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.tp-comp-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.tp-comp-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.tp-comp-row:hover {
+  background-color: #f8fafc;
+}
+
+.tp-comp-row.row-selected {
+  background-color: #f1f5f9;
+}
+
+.tp-comp-row.row-cheapest {
   border-left: 3px solid #16a34a;
 }
 
-.tp-vendor-left {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  flex: 1;
-}
-
-/* Radio circle */
+/* Radio circle inside table */
 .tp-clean-radio {
   width: 16px;
   height: 16px;
   border-radius: 50%;
   border: 1.5px solid #9ca3af;
-  margin-top: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -892,125 +908,125 @@ a:hover {
   background: #1e293b;
 }
 
-.tp-vendor-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+/* Table Cell details */
+.tp-cell-vendor-name {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 13px;
 }
 
-.tp-vendor-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tp-vendor-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: #111827;
-}
-
-/* Clean Recommended Badge */
 .tp-clean-tag-recommended {
   background: #16a34a;
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 3px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.3px;
 }
 
-.tp-vendor-sub-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #4b5563;
+.tp-cell-features {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tp-cell-vehicle {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 12.5px;
+}
+
+.tp-cell-payload {
+  font-size: 11.5px;
+  color: #475569;
   margin-top: 1px;
 }
 
-.tp-vehicle-type-label {
+.tp-cell-capacity-fit {
+  font-size: 11px;
+  color: #16a34a;
   font-weight: 500;
-  color: #374151;
+  margin-top: 2px;
 }
 
-.tp-dot-sep {
-  color: #cbd5e1;
-}
-
-.tp-vendor-rating {
-  display: inline-flex;
+.tp-cell-eta {
+  display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   font-weight: 600;
-  color: #1f2937;
+  color: #0f172a;
+  font-size: 12px;
 }
 
-.tp-pickup-time {
-  display: inline-flex;
+.tp-cell-delivery-eta {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tp-cell-rating {
+  display: flex;
   align-items: center;
   gap: 3px;
-  color: #4b5563;
-}
-
-.tp-vendor-specs {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  color: #6b7280;
-  margin-top: 3px;
-}
-
-.tp-spec-item {
-  color: #4b5563;
-}
-
-/* Right Price & Button */
-.tp-vendor-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.tp-price-display {
-  display: flex;
-  flex-direction: column;
-}
-
-.tp-price-amount {
-  font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: #0f172a;
 }
 
-.tp-price-tax-note {
+.tp-cell-trips {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tp-cell-base-price {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 12.5px;
+}
+
+.tp-cell-km-price {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 12.5px;
+}
+
+.tp-cell-total-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tp-cell-total-price.highlight-cheapest {
+  color: #15803d;
+}
+
+.tp-cell-note {
   font-size: 10.5px;
-  color: #6b7280;
+  color: #94a3b8;
+  margin-top: 1px;
 }
 
-.tp-card-cta-btn {
+.tp-table-cta-btn {
   background: #f1f5f9;
   border: 1px solid #d1d5db;
   color: #1e293b;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.12s ease;
+  white-space: nowrap;
 }
 
-.tp-card-cta-btn:hover {
+.tp-table-cta-btn:hover {
   background: #1e293b;
   border-color: #1e293b;
   color: #ffffff;
 }
 
-.tp-card-cta-btn.selected {
+.tp-table-cta-btn.selected {
   background: #1e293b;
   border-color: #1e293b;
   color: #ffffff;
