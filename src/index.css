@@ -664,12 +664,12 @@ a:hover {
   background: #ffffff;
   border-radius: 8px;
   width: 100%;
-  max-width: 900px;
   max-height: calc(100vh - 48px);
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
+  transition: max-width 0.2s ease;
   animation: slideUp 0.18s ease-out;
 }
 
@@ -706,6 +706,43 @@ a:hover {
   font-size: 11.5px;
   color: #6b7280;
   margin-top: 1px;
+}
+
+/* View Mode Toggle Switcher in Upper Right Corner */
+.tp-view-toggle-group {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.tp-view-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tp-view-toggle-btn:hover {
+  color: #0f172a;
+}
+
+.tp-view-toggle-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .tp-clean-close-btn {
@@ -792,7 +829,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   CLEAN ENTERPRISE GRID TABLE (Full Horizontal & Vertical Borders)
+   VIEW 1: CLEAN ENTERPRISE GRID TABLE (Horizontal & Vertical Lines)
    ========================================================================== */
 
 .tp-grid-table-container {
@@ -904,6 +941,195 @@ a:hover {
 
 .tp-grid-book-btn:hover {
   background: #0f172a;
+}
+
+/* ==========================================================================
+   VIEW 2: CLEAN CARD VIEW
+   ========================================================================== */
+
+.tp-vendor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-vendor-row-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.tp-vendor-row-card:hover {
+  border-color: #cbd5e1;
+  background: #fafafa;
+}
+
+.tp-vendor-row-card.selected {
+  border-color: #1e293b;
+  background: #f8fafc;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.tp-vendor-row-card.cheapest-border {
+  border-left: 3px solid #16a34a;
+}
+
+.tp-vendor-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.tp-clean-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #9ca3af;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tp-clean-radio.checked {
+  border-color: #1e293b;
+}
+
+.tp-clean-radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1e293b;
+}
+
+.tp-vendor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tp-vendor-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-vendor-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.tp-clean-tag-recommended {
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.2px;
+}
+
+.tp-vendor-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #4b5563;
+  margin-top: 1px;
+}
+
+.tp-vehicle-type-label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.tp-dot-sep {
+  color: #cbd5e1;
+}
+
+.tp-vendor-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.tp-pickup-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #4b5563;
+}
+
+.tp-vendor-specs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.tp-spec-item {
+  color: #4b5563;
+}
+
+.tp-vendor-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.tp-price-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.tp-price-amount {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.tp-price-tax-note {
+  font-size: 10.5px;
+  color: #6b7280;
+}
+
+.tp-card-cta-btn {
+  background: #f1f5f9;
+  border: 1px solid #d1d5db;
+  color: #1e293b;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.tp-card-cta-btn:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+.tp-card-cta-btn.selected {
+  background: #1e293b;
+  border-color: #1e293b;
+  color: #ffffff;
 }
 
 /* Sticky Footer */

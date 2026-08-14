@@ -8,12 +8,18 @@ import {
   MapPin, 
   ArrowRight, 
   CheckCircle2, 
-  ShieldCheck 
+  ShieldCheck,
+  Table as TableIcon,
+  LayoutList,
+  Sparkles,
+  Zap
 } from 'lucide-react';
 
 export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   if (!item) return null;
 
+  // View mode state: 'table' or 'cards'
+  const [viewMode, setViewMode] = useState('table');
   const [selectedVehicleType, setSelectedVehicleType] = useState('all');
   const [sortBy, setSortBy] = useState('price_asc');
   const [selectedVendorId, setSelectedVendorId] = useState('porter-ace');
@@ -23,67 +29,87 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   const distanceKm = 38;
   const totalWeightKg = 280;
 
-  // Clean, focused vendors list
+  // Comprehensive vendors data
   const vendors = [
     {
       id: 'porter-ace',
       name: 'Porter',
+      fullName: 'Porter On-Demand',
       vehicle: 'Tata Ace (850 kg)',
       category: 'ace',
       capacity: 'Up to 45 Tyres',
       eta: '20 mins',
+      deliveryEta: '1 hr 45 m',
       rating: 4.8,
+      tripsCount: '45k+',
       basePrice: 1250,
       perKm: 18,
-      gst: 18
+      gst: 18,
+      features: ['Live GPS', 'Direct Driver Contact', 'Instant Digital POD']
     },
     {
       id: 'blowhorn-express',
       name: 'Blowhorn',
+      fullName: 'Blowhorn Logistics',
       vehicle: 'Tata Ace / Dost (1.0 T)',
       category: 'ace',
       capacity: 'Up to 40 Tyres',
       eta: '40 mins',
+      deliveryEta: '2 hrs',
       rating: 4.6,
+      tripsCount: '30k+',
       basePrice: 1380,
       perKm: 19,
-      gst: 18
+      gst: 18,
+      features: ['Digital Invoicing', 'In-Transit Insurance']
     },
     {
       id: 'delhivery-direct',
       name: 'Delhivery Fleet',
+      fullName: 'Delhivery B2B Fleet',
       vehicle: 'Bolero Maxi (1.2 T)',
       category: 'bolero',
       capacity: 'Up to 70 Tyres',
       eta: '35 mins',
+      deliveryEta: '1 hr 30 m',
       rating: 4.9,
+      tripsCount: '120k+',
       basePrice: 1420,
       perKm: 20,
-      gst: 18
+      gst: 18,
+      features: ['Auto EWB Sync', 'Priority SLA', 'Loading Support']
     },
     {
       id: 'shadowfax-enterprise',
       name: 'Shadowfax',
+      fullName: 'Shadowfax Flash Fleet',
       vehicle: 'Bolero Pickup (1.2 T)',
       category: 'bolero',
       capacity: 'Up to 70 Tyres',
       eta: '15 mins',
+      deliveryEta: '1 hr 20 m',
       rating: 4.7,
+      tripsCount: '60k+',
       basePrice: 1550,
       perKm: 22,
-      gst: 18
+      gst: 18,
+      features: ['Fastest Dispatch', '24x7 Control Room']
     },
     {
       id: 'rivigo-express',
       name: 'Rivigo',
+      fullName: 'Rivigo Relay Prime',
       vehicle: 'Eicher 14ft (3.5 T)',
       category: 'truck',
       capacity: 'Up to 250 Tyres',
       eta: '55 mins',
+      deliveryEta: '1 hr 50 m',
       rating: 4.9,
+      tripsCount: '85k+',
       basePrice: 2200,
       perKm: 28,
-      gst: 18
+      gst: 18,
+      features: ['Relay Drivers', 'Heavy Bulk Safe', 'Zero Breakdown']
     }
   ];
 
@@ -93,6 +119,8 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
     const subtotal = vendor.basePrice + kmCharges;
     const gstAmt = Math.round(subtotal * (vendor.gst / 100));
     return {
+      basePrice: vendor.basePrice,
+      kmCharges,
       subtotal,
       gstAmt,
       total: subtotal + gstAmt
@@ -151,10 +179,10 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
     <div className="tp-modal-overlay" onClick={onClose}>
       <div 
         className="tp-clean-modal-container"
-        style={{ maxWidth: '900px' }}
+        style={{ maxWidth: viewMode === 'table' ? '920px' : '820px' }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Modal Header */}
+        {/* Modal Header with View Toggle in Upper Right */}
         <div className="tp-clean-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div className="tp-clean-icon-badge">
@@ -162,16 +190,41 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             </div>
             <div>
               <h2 className="tp-clean-modal-title">
-                Transporter Price Comparison Table
+                Transporter Price & Vehicle Comparison
               </h2>
               <div className="tp-clean-modal-subtitle">
                 Ref #{item.refNo} • <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong> • Route: <strong>{distanceKm} km</strong>
               </div>
             </div>
           </div>
-          <button className="tp-clean-close-btn" onClick={onClose} aria-label="Close modal">
-            <X size={18} />
-          </button>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* View Mode Toggle Switcher */}
+            <div className="tp-view-toggle-group" title="Switch between Table and Card views">
+              <button
+                className={`tp-view-toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
+                onClick={() => setViewMode('table')}
+                aria-label="Table View"
+                title="Table View (Grid Lines)"
+              >
+                <TableIcon size={14} />
+                <span>Table</span>
+              </button>
+              <button
+                className={`tp-view-toggle-btn ${viewMode === 'cards' ? 'active' : ''}`}
+                onClick={() => setViewMode('cards')}
+                aria-label="Cards View"
+                title="Cards View"
+              >
+                <LayoutList size={14} />
+                <span>Cards</span>
+              </button>
+            </div>
+
+            <button className="tp-clean-close-btn" onClick={onClose} aria-label="Close modal">
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         {bookingConfirmed ? (
@@ -236,9 +289,8 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             </div>
           </div>
         ) : (
-          /* Clean Grid Table Comparison View */
           <>
-            {/* Minimal Filter Bar */}
+            {/* Filter & Sort Controls Strip */}
             <div className="tp-clean-controls-strip">
               <div className="tp-filter-sort-row">
                 <div className="tp-pill-group">
@@ -273,117 +325,180 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               </div>
             </div>
 
-            {/* Structured Table with Full Horizontal & Vertical Lines */}
-            <div className="tp-clean-modal-body" style={{ padding: '16px' }}>
-              <div className="tp-grid-table-container">
-                <table className="tp-grid-table">
-                  <thead>
-                    <tr>
-                      <th style={{ width: '40px', textAlign: 'center' }}>#</th>
-                      <th style={{ width: '150px' }}>Transporter</th>
-                      <th style={{ width: '170px' }}>Vehicle Model</th>
-                      <th style={{ width: '120px' }}>Capacity</th>
-                      <th style={{ width: '90px', textAlign: 'center' }}>Pickup ETA</th>
-                      <th style={{ width: '75px', textAlign: 'center' }}>Rating</th>
-                      <th style={{ width: '90px', textAlign: 'right' }}>Base Fare</th>
-                      <th style={{ width: '80px', textAlign: 'right' }}>Per Km</th>
-                      <th style={{ width: '110px', textAlign: 'right' }}>Total (Net)</th>
-                      <th style={{ width: '85px', textAlign: 'center' }}>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredVendors.map(vendor => {
-                      const pricing = calculateTotal(vendor);
-                      const isSelected = selectedVendorId === vendor.id;
-                      const isCheapest = pricing.total === lowestPriceVal;
+            {/* Modal Body: Switch between Table View and Card View */}
+            <div className="tp-clean-modal-body" style={{ padding: viewMode === 'table' ? '14px 16px' : '14px 20px' }}>
+              {viewMode === 'table' ? (
+                /* ================= OPTION 1: STRUCTURED TABLE VIEW WITH GRID LINES ================= */
+                <div className="tp-grid-table-container">
+                  <table className="tp-grid-table">
+                    <thead>
+                      <tr>
+                        <th style={{ width: '40px', textAlign: 'center' }}>#</th>
+                        <th style={{ width: '150px' }}>Transporter</th>
+                        <th style={{ width: '170px' }}>Vehicle Model</th>
+                        <th style={{ width: '120px' }}>Capacity</th>
+                        <th style={{ width: '90px', textAlign: 'center' }}>Pickup ETA</th>
+                        <th style={{ width: '75px', textAlign: 'center' }}>Rating</th>
+                        <th style={{ width: '90px', textAlign: 'right' }}>Base Fare</th>
+                        <th style={{ width: '80px', textAlign: 'right' }}>Per Km</th>
+                        <th style={{ width: '110px', textAlign: 'right' }}>Total (Net)</th>
+                        <th style={{ width: '85px', textAlign: 'center' }}>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredVendors.map(vendor => {
+                        const pricing = calculateTotal(vendor);
+                        const isSelected = selectedVendorId === vendor.id;
+                        const isCheapest = pricing.total === lowestPriceVal;
 
-                      return (
-                        <tr
-                          key={vendor.id}
-                          className={`tp-grid-row ${isSelected ? 'row-active' : ''} ${isCheapest ? 'row-lowest' : ''}`}
-                          onClick={() => setSelectedVendorId(vendor.id)}
-                        >
-                          {/* Radio */}
-                          <td style={{ textAlign: 'center' }}>
-                            <input
-                              type="radio"
-                              name="selected_vendor"
-                              checked={isSelected}
-                              onChange={() => setSelectedVendorId(vendor.id)}
-                              style={{ cursor: 'pointer', accentColor: '#1e293b' }}
-                            />
-                          </td>
+                        return (
+                          <tr
+                            key={vendor.id}
+                            className={`tp-grid-row ${isSelected ? 'row-active' : ''} ${isCheapest ? 'row-lowest' : ''}`}
+                            onClick={() => setSelectedVendorId(vendor.id)}
+                          >
+                            <td style={{ textAlign: 'center' }}>
+                              <input
+                                type="radio"
+                                name="selected_vendor"
+                                checked={isSelected}
+                                onChange={() => setSelectedVendorId(vendor.id)}
+                                style={{ cursor: 'pointer', accentColor: '#1e293b' }}
+                              />
+                            </td>
 
-                          {/* Transporter */}
-                          <td>
-                            <div className="tp-grid-vendor-name">
-                              {vendor.name}
-                            </div>
-                            {isCheapest && (
-                              <span className="tp-grid-badge-cheapest">
-                                Lowest Price
+                            <td>
+                              <div className="tp-grid-vendor-name">
+                                {vendor.name}
+                              </div>
+                              {isCheapest && (
+                                <span className="tp-grid-badge-cheapest">
+                                  Lowest Price
+                                </span>
+                              )}
+                            </td>
+
+                            <td style={{ fontWeight: 500, color: '#1f2937' }}>
+                              {vendor.vehicle}
+                            </td>
+
+                            <td style={{ color: '#4b5563', fontSize: '11.5px' }}>
+                              {vendor.capacity}
+                            </td>
+
+                            <td style={{ textAlign: 'center', fontWeight: 500 }}>
+                              {vendor.eta}
+                            </td>
+
+                            <td style={{ textAlign: 'center' }}>
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontWeight: 600 }}>
+                                <Star size={11} fill="#eab308" color="#eab308" />
+                                {vendor.rating}
                               </span>
-                            )}
-                          </td>
+                            </td>
 
-                          {/* Vehicle */}
-                          <td style={{ fontWeight: 500, color: '#1f2937' }}>
-                            {vendor.vehicle}
-                          </td>
+                            <td style={{ textAlign: 'right', color: '#4b5563' }}>
+                              ₹ {vendor.basePrice.toLocaleString('en-IN')}
+                            </td>
 
-                          {/* Capacity */}
-                          <td style={{ color: '#4b5563', fontSize: '11.5px' }}>
-                            {vendor.capacity}
-                          </td>
+                            <td style={{ textAlign: 'right', color: '#4b5563' }}>
+                              ₹ {vendor.perKm}
+                            </td>
 
-                          {/* Pickup ETA */}
-                          <td style={{ textAlign: 'center', fontWeight: 500 }}>
-                            {vendor.eta}
-                          </td>
+                            <td style={{ textAlign: 'right' }}>
+                              <span className={`tp-grid-total-price ${isCheapest ? 'cheapest-val' : ''}`}>
+                                ₹ {pricing.total.toLocaleString('en-IN')}
+                              </span>
+                            </td>
 
-                          {/* Rating */}
-                          <td style={{ textAlign: 'center' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', fontWeight: 600 }}>
-                              <Star size={11} fill="#eab308" color="#eab308" />
-                              {vendor.rating}
-                            </span>
-                          </td>
+                            <td style={{ textAlign: 'center' }}>
+                              <button
+                                className="tp-grid-book-btn"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleBooking(vendor);
+                                }}
+                              >
+                                Book
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                /* ================= OPTION 2: CLEAN CARD VIEW ================= */
+                <div className="tp-vendor-list">
+                  {filteredVendors.map(vendor => {
+                    const pricing = calculateTotal(vendor);
+                    const isSelected = selectedVendorId === vendor.id;
+                    const isCheapest = pricing.total === lowestPriceVal;
 
-                          {/* Base Fare */}
-                          <td style={{ textAlign: 'right', color: '#4b5563' }}>
-                            ₹ {vendor.basePrice.toLocaleString('en-IN')}
-                          </td>
+                    return (
+                      <div
+                        key={vendor.id}
+                        className={`tp-vendor-row-card ${isSelected ? 'selected' : ''} ${isCheapest ? 'cheapest-border' : ''}`}
+                        onClick={() => setSelectedVendorId(vendor.id)}
+                      >
+                        <div className="tp-vendor-left">
+                          <div className={`tp-clean-radio ${isSelected ? 'checked' : ''}`}>
+                            {isSelected && <div className="tp-clean-radio-dot"></div>}
+                          </div>
 
-                          {/* Per Km */}
-                          <td style={{ textAlign: 'right', color: '#4b5563' }}>
-                            ₹ {vendor.perKm}
-                          </td>
+                          <div className="tp-vendor-info">
+                            <div className="tp-vendor-title-row">
+                              <span className="tp-vendor-name">{vendor.fullName || vendor.name}</span>
+                              {isCheapest && (
+                                <span className="tp-clean-tag-recommended">
+                                  RECOMMENDED (Cheapest)
+                                </span>
+                              )}
+                            </div>
 
-                          {/* Total Fare */}
-                          <td style={{ textAlign: 'right' }}>
-                            <span className={`tp-grid-total-price ${isCheapest ? 'cheapest-val' : ''}`}>
-                              ₹ {pricing.total.toLocaleString('en-IN')}
-                            </span>
-                          </td>
+                            <div className="tp-vendor-sub-row">
+                              <span className="tp-vehicle-type-label">{vendor.vehicle}</span>
+                              <span className="tp-dot-sep">•</span>
+                              <span className="tp-vendor-rating">
+                                <Star size={11} fill="#eab308" color="#eab308" />
+                                {vendor.rating} ({vendor.tripsCount})
+                              </span>
+                              <span className="tp-dot-sep">•</span>
+                              <span className="tp-pickup-time">
+                                <Clock size={11} />
+                                Pickup in {vendor.eta}
+                              </span>
+                            </div>
 
-                          {/* Action Button */}
-                          <td style={{ textAlign: 'center' }}>
-                            <button
-                              className="tp-grid-book-btn"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleBooking(vendor);
-                              }}
-                            >
-                              Book
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                            <div className="tp-vendor-specs">
+                              <span className="tp-spec-item">✓ {vendor.capacity}</span>
+                              <span className="tp-spec-item">✓ {vendor.features.join(' • ')}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="tp-vendor-right">
+                          <div className="tp-price-display">
+                            <span className="tp-price-amount">₹ {pricing.total.toLocaleString('en-IN')}</span>
+                            <span className="tp-price-tax-note">Base ₹{vendor.basePrice} + GST</span>
+                          </div>
+
+                          <button
+                            className={`tp-card-cta-btn ${isSelected ? 'selected' : ''}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleBooking(vendor);
+                            }}
+                          >
+                            Book Now
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* Sticky Minimal Footer */}
@@ -391,7 +506,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               <div className="tp-footer-summary">
                 {activeSelectedVendor && (
                   <div>
-                    Selected: <strong>{activeSelectedVendor.name} ({activeSelectedVendor.vehicle})</strong> • Total Fare: <strong style={{ color: '#111827', fontSize: '13px' }}>₹ {activeSelectedPricing.total.toLocaleString('en-IN')}</strong>
+                    Selected: <strong>{activeSelectedVendor.name} ({activeSelectedVendor.vehicle})</strong> • Total: <strong style={{ color: '#111827', fontSize: '13px' }}>₹ {activeSelectedPricing.total.toLocaleString('en-IN')}</strong>
                   </div>
                 )}
               </div>
