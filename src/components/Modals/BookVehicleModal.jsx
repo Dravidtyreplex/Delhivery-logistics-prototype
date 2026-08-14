@@ -26,7 +26,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
   const distanceKm = 38;
   const totalWeightKg = 280;
 
-  // Vendors data
+  // Clean vendors dataset
   const vendors = [
     {
       id: 'porter-ace',
@@ -42,7 +42,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
       basePrice: 1250,
       perKm: 18,
       gst: 18,
-      features: ['Live GPS', 'Driver Contact', 'Instant Digital POD']
+      features: ['Live GPS', 'Driver Contact', 'Instant POD']
     },
     {
       id: 'blowhorn-express',
@@ -179,7 +179,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
         style={{ maxWidth: viewMode === 'table' ? '920px' : '820px' }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Header */}
+        {/* Modal Header */}
         <div className="tp-clean-modal-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div className="tp-clean-icon-badge">
@@ -190,7 +190,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                 Transporter Price & Vehicle Comparison
               </h2>
               <div className="tp-clean-modal-subtitle">
-                Ref #{item.refNo} • Logistic ID: {item.logisticId} • Cargo: <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong>
+                Ref #{item.refNo} • Logistic ID: {item.logisticId}
               </div>
             </div>
           </div>
@@ -199,17 +199,17 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             {/* View Mode Switcher */}
             <div className="tp-view-toggle-group" title="Switch between Table and Cards view">
               <button
+                type="button"
                 className={`tp-view-toggle-btn ${viewMode === 'table' ? 'active' : ''}`}
                 onClick={() => setViewMode('table')}
-                aria-label="Table View"
               >
                 <TableIcon size={14} />
                 <span>Table</span>
               </button>
               <button
+                type="button"
                 className={`tp-view-toggle-btn ${viewMode === 'cards' ? 'active' : ''}`}
                 onClick={() => setViewMode('cards')}
-                aria-label="Cards View"
               >
                 <LayoutList size={14} />
                 <span>Cards</span>
@@ -285,30 +285,37 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
           </div>
         ) : (
           <>
-            {/* Origin to Destination Route Banner + Filter/Sort Controls */}
+            {/* Perfectly Aligned Sub-header Strip */}
             <div className="tp-clean-controls-strip">
-              {/* Origin -> Destination Route Line */}
-              <div className="tp-clean-route-line">
-                <div className="tp-route-point">
-                  <MapPin size={14} color="#dc2626" />
-                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{item.supplier.name}</span>
-                  <span style={{ color: '#64748b', fontSize: '11px' }}>(Bannerghatta)</span>
+              {/* Row 1: Clean Route Banner Bar */}
+              <div className="tp-route-banner-box">
+                <div className="tp-route-path-wrapper">
+                  <div className="tp-route-badge-origin">
+                    <MapPin size={13} className="tp-icon-origin" />
+                    <span className="tp-loc-name">{item.supplier.name}</span>
+                    <span className="tp-loc-sub">(Bannerghatta)</span>
+                  </div>
+
+                  <ArrowRight size={14} className="tp-route-arrow-icon" />
+
+                  <div className="tp-route-badge-dest">
+                    <MapPin size={13} className="tp-icon-dest" />
+                    <span className="tp-loc-name">{item.buyer.name}</span>
+                    <span className="tp-loc-sub">(Hosakote)</span>
+                  </div>
                 </div>
 
-                <ArrowRight size={14} color="#94a3b8" />
-
-                <div className="tp-route-point">
-                  <MapPin size={14} color="#16a34a" />
-                  <span style={{ fontWeight: 600, color: '#0f172a' }}>{item.buyer.name}</span>
-                  <span style={{ color: '#64748b', fontSize: '11px' }}>(Hosakote)</span>
+                <div className="tp-route-meta-pills">
+                  <span className="tp-meta-pill">
+                    <strong>{distanceKm} km</strong>
+                  </span>
+                  <span className="tp-meta-pill">
+                    <strong>{item.totalQty} Tyres (~{totalWeightKg} kg)</strong>
+                  </span>
                 </div>
-
-                <span className="tp-route-badge">
-                  📍 <strong>{distanceKm} km</strong> Route Distance
-                </span>
               </div>
 
-              {/* Vehicle Pills & Sort Dropdown */}
+              {/* Row 2: Vehicle Filter Pills & Sorting */}
               <div className="tp-filter-sort-row">
                 <div className="tp-pill-group">
                   {[
@@ -318,6 +325,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                     { id: 'truck', label: '14ft Truck' }
                   ].map(tab => (
                     <button
+                      type="button"
                       key={tab.id}
                       className={`tp-pill-btn ${selectedVehicleType === tab.id ? 'active' : ''}`}
                       onClick={() => setSelectedVehicleType(tab.id)}
@@ -328,7 +336,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                 </div>
 
                 <div className="tp-sort-wrapper">
-                  <span style={{ fontSize: '12px', color: '#6b7280' }}>Sort:</span>
+                  <span className="tp-sort-label">Sort:</span>
                   <select
                     className="tp-clean-select"
                     value={sortBy}
@@ -343,7 +351,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
             </div>
 
             {/* Modal Body */}
-            <div className="tp-clean-modal-body" style={{ padding: viewMode === 'table' ? '14px 16px' : '14px 20px' }}>
+            <div className="tp-clean-modal-body" style={{ padding: viewMode === 'table' ? '12px 16px' : '12px 18px' }}>
               {viewMode === 'table' ? (
                 /* ================= OPTION 1: STRUCTURED TABLE VIEW WITH GRID LINES ================= */
                 <div className="tp-grid-table-container">
@@ -430,6 +438,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
 
                             <td style={{ textAlign: 'center' }}>
                               <button
+                                type="button"
                                 className="tp-grid-book-btn"
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -502,6 +511,7 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
                           </div>
 
                           <button
+                            type="button"
                             className={`tp-card-cta-btn ${isSelected ? 'selected' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -529,10 +539,11 @@ export default function BookVehicleModal({ item, onClose, onConfirmBooking }) {
               </div>
 
               <div className="tp-footer-actions">
-                <button className="tp-clean-btn-secondary" onClick={onClose}>
+                <button type="button" className="tp-clean-btn-secondary" onClick={onClose}>
                   Cancel
                 </button>
                 <button
+                  type="button"
                   className="tp-clean-btn-primary"
                   onClick={() => handleBooking(activeSelectedVendor)}
                 >
